@@ -1,9 +1,11 @@
-site_name: KITON — База знаний
-site_description: Документация для репетиторов, родителей и учеников платформы KITON
+site_name: КИТОН - база знаний
+site_description: Публичные гайды по веб-сервису и Telegram-боту КИТОН для репетиторов, учеников и родителей
 site_url: https://skand21.github.io/kiton-guides/
 
 docs_dir: docs
 exclude_docs: |
+  Tutor/*.md
+  Tutor/Статистика/*.md
   docs/Для авторов/*.md
 
 theme:
@@ -15,7 +17,7 @@ theme:
       accent: custom
       toggle:
         icon: material/weather-night
-        name: Тёмная тема
+        name: Темная тема
     - scheme: slate
       primary: custom
       accent: custom
@@ -50,35 +52,47 @@ extra:
   social:
     - icon: simple/telegram
       link: https://t.me/tutor_auto_bot
-      name: Telegram-бот KITON
+      name: Telegram-бот КИТОН
 
 nav:
   - Главная: index.md
-  - Репетиторы:
-    - Начало работы: Tutor/README.md
-    - Ученики: Tutor/Ученики.md
-    - Занятия: Tutor/Занятия.md
-    - Домашние задания: Tutor/Домашние задания.md
-    - Оплаты: Tutor/Оплаты.md
-    - Статистика:
-      - Обзор: Tutor/Статистика.md
-      - Excel-статистика: Tutor/Статистика/Excel-статистика.md
-    - Профиль: Tutor/Профиль.md
-    - Группы: Tutor/Группы.md
-    - Газики: Tutor/Газики.md
-  - Родители:
-    - Начало работы: Parent/README.md
+  - Быстрый старт:
+    - С чего начать: start/index.md
+    - Роли и доступы: start/roles.md
+    - Регистрация: start/registration.md
+  - Веб-сервис:
+    - Первый результат: service/tutor-start.md
+    - Ученики: service/students.md
+    - Расписание: service/schedule.md
+    - Домашние задания: service/homework.md
+    - Оплаты и баланс: service/payments.md
+    - Прогресс и пробники: service/progress.md
+    - Газики: service/gaziki.md
+    - Группы: service/groups.md
+    - Отчеты: service/reports.md
+    - Настройки: service/settings.md
+    - Партнерка: service/partners.md
+  - Telegram-бот:
+    - Что умеет бот: telegram-bot/index.md
+    - Как привязать Telegram: telegram-bot/connect.md
+    - Уведомления: telegram-bot/notifications.md
+    - Домашние задания: telegram-bot/homework.md
+    - Оплаты: telegram-bot/payments.md
+    - Если что-то не работает: telegram-bot/troubleshooting.md
+  - Ученикам:
+    - Кабинет ученика: Student/README.md
+    - Домашние задания: Student/Домашние задания.md
+    - Газики: Student/Газики.md
+    - Оплаты: Student/Оплаты.md
+    - Профиль: Student/Профиль.md
+  - Родителям:
+    - Кабинет родителя: Parent/README.md
     - Дети: Parent/Дети.md
     - Домашние задания: Parent/Домашние задания.md
     - Оплаты: Parent/Оплаты.md
     - Прогресс: Parent/Прогресс.md
     - Профиль: Parent/Профиль.md
-  - Ученики:
-    - Начало работы: Student/README.md
-    - Домашние задания: Student/Домашние задания.md
-    - Оплаты: Student/Оплаты.md
-    - Профиль: Student/Профиль.md
-    - Газики: Student/Газики.md
+  - FAQ: faq/index.md
   - Для авторов:
     - Правила контента: "Для авторов/CONTENT_RULES.md"
     - Чеклист тем: "Для авторов/TOPICS_CHECKLIST.md"

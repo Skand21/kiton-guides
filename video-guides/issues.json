@@ -48,15 +48,39 @@
       "expected": "Поле имеет программно связанное доступное имя.",
       "actual": "У combobox часового пояса нет aria-label/aria-labelledby и associatedLabels=0. TimezoneSelect не передаёт id Form.Item внутрь Select.",
       "impact": "Экранному диктору сложно назвать поле. Визуальное изменение профиля остаётся доступным.",
-      "handling": "Задокументировано. Видео использует видимую подпись; продукт не исправлялся и не публиковался.",
+      "handling": "Исправлено в c381bca, сохранено и проверено на опубликованном c0e10ea: id/атрибуты формы передаются реальному Select. Подпись связана с combobox, associatedLabels=1; проверены фокус, клавиатура и сохранение. Новый SG12 показывает поле и итоговую сводку.",
       "evidence": "runs/2026-10-30T07-47-44-544Z-preflight-55e8/SG12-desktop/profile-control-labels.json; web-app/src/components/TimezoneSelect.tsx",
-      "status": "open-not-fixed",
+      "status": "fixed-and-verified",
       "evidence_links": [
         {
           "href": "runs/2026-10-30T07-47-44-544Z-preflight-55e8/SG12-desktop/profile-control-labels.json",
           "label": "Доступные имена контролов"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/server-verification.json",
+          "label": "Установленный source и сохранённые файлы"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/gate-summary.json",
+          "label": "Полный обязательный gate"
+        },
+        {
+          "href": "runs/2026-10-30T11-04-04-539Z-record-5906/SG12-desktop/profile-control-labels.json",
+          "label": "Связанная подпись в новой записи"
+        },
+        {
+          "href": "runs/2026-10-30T11-04-04-539Z-record-5906/qa-2026-10-30T11-09-16-243Z/SG12-desktop-timezone.png",
+          "label": "Новый кадр поля"
         }
-      ]
+      ],
+      "resolution": {
+        "verifiedRelease": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "initialFixCommit": "c381bca527c641d430969b84690ece669a4b1277",
+        "followupCommit": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "verifiedAt": "2026-10-30T11:11:57.658Z",
+        "protectedApi": "synthetic only",
+        "physicalDevice": false
+      }
     },
     {
       "id": "BUG-002",
@@ -67,15 +91,39 @@
       "expected": "Отметка выполнения остаётся доступной для обычного щелчка.",
       "actual": "Hover-предпросмотр PDF перекрыл отметку; canvas/кнопка popover перехватывали pointer events, щелчок не завершился.",
       "impact": "Ученик может не суметь нажать отметку, пока не уведёт курсор и не закроет всплывающий предпросмотр.",
-      "handling": "Ошибка записана, неудачная попытка не выдана. Ролик успешно перезаписан с явным обходом через нейтральную область; force-click и ремонт продукта не использовались.",
+      "handling": "Исправлено в c381bca, сохранено и проверено на опубликованном c0e10ea: PDF располагается выше/ниже триггера с доступной прокруткой. Обычное прямое нажатие отметки, открытие PDF и Escape проходят. Новый SG04 выполняет прямой переход от hover к отметке без нейтрального обхода и force-click.",
       "evidence": "runs/2026-10-30T07-48-27-396Z-record-1570/SG04-desktop/failure.png; same run issues.jsonl",
-      "status": "open-not-fixed",
+      "status": "fixed-and-verified",
       "evidence_links": [
         {
           "href": "runs/2026-10-30T07-48-27-396Z-record-1570/SG04-desktop/failure.png",
           "label": "Перекрытие отметки PDF-предпросмотром"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/server-verification.json",
+          "label": "Установленный source и сохранённые файлы"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/gate-summary.json",
+          "label": "Полный обязательный gate"
+        },
+        {
+          "href": "runs/2026-10-30T11-04-04-539Z-record-5906/qa-2026-10-30T11-09-16-243Z/SG04-desktop-completion.png",
+          "label": "Прямое нажатие и отметка выполнения"
+        },
+        {
+          "href": "runs/2026-10-30T11-04-04-539Z-record-5906/qa-2026-10-30T11-09-16-243Z/SG04-desktop-theory.png",
+          "label": "PDF выше триггера"
         }
-      ]
+      ],
+      "resolution": {
+        "verifiedRelease": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "initialFixCommit": "c381bca527c641d430969b84690ece669a4b1277",
+        "followupCommit": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "verifiedAt": "2026-10-30T11:11:57.658Z",
+        "protectedApi": "synthetic only",
+        "physicalDevice": false
+      }
     },
     {
       "id": "REC-001",
@@ -184,20 +232,55 @@
       "id": "BUG-003",
       "type": "product-layout",
       "severity": "medium",
-      "status": "open-not-fixed",
+      "status": "fixed-and-verified",
       "environment": "Published frontend 9236d54; desktop 1280 CSS px; demo profile",
       "reproduce": "Открыть настройки с заполненными школой, городом и email; посмотреть сводку в двухколоночной раскладке после сохранения.",
       "expected": "Значения читаются обычными строками.",
       "actual": "В сводке значения email, города и даты переносятся в очень узкие вертикальные столбцы.",
       "impact": "Сложно прочитать сохранённые данные.",
-      "handling": "Продукт не менялся. Гайд показывает повторное открытие «Редактировать», где сохранённый класс 11 читается полностью.",
+      "handling": "Сводка исправлена в c381bca/2468428: одна читаемая колонка и гибкая ширина. При видео-QA обнаружена наша регрессия редактора (пояснение фото 159→0px), независимо подтверждённая вне recorder. Исправлена в c0e10ea вместе с причиной BUG-004: скрыто техническое поле, блок и кнопки переносятся. Полный gate, прямой production-профиль и новый SG12 проверены; класс 11 читается в сохранённой сводке без повторного редактора.",
       "evidence": "SG12 desktop end frame and current SettingsPage descriptions layout",
       "evidence_links": [
         {
           "href": "runs/2026-10-30T07-48-27-396Z-record-1570/qa-2026-10-30T08-08-28-303Z/SG12-desktop-end.png",
           "label": "Исходная сводка профиля"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/photo-direct-comparison.json",
+          "label": "Прямое сравнение без iframe и CSS записи"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/server-verification.json",
+          "label": "Установленный source и сохранённые файлы"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/gate-summary.json",
+          "label": "Полный обязательный gate"
+        },
+        {
+          "href": "runs/2026-10-30T11-04-04-539Z-record-5906/qa-2026-10-30T11-09-16-243Z/SG12-desktop-profile.png",
+          "label": "Новая читаемая сводка"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/photo-direct-c0e10ea.png",
+          "label": "Исправленный редактор без recorder"
         }
-      ]
+      ],
+      "history": [
+        {
+          "stage": "2468428 video QA",
+          "status": "summary-fixed-editor-regression",
+          "actual": "Direct top-level comparison at identical 1280x900: photo helper width 159px in published 9236d54, 0px in 2468428. Native technical file input is 253px and visible in both. The narrowed profile form exposed a real edit-mode regression, independent of recording CSS."
+        }
+      ],
+      "resolution": {
+        "verifiedRelease": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "initialFixCommit": "c381bca527c641d430969b84690ece669a4b1277",
+        "followupCommit": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "verifiedAt": "2026-10-30T11:11:57.658Z",
+        "protectedApi": "synthetic only",
+        "physicalDevice": false
+      }
     },
     {
       "id": "REC-006",
@@ -234,6 +317,84 @@
         {
           "href": "runs/2026-10-30T08-16-17-777Z-record-7953/SG09-desktop/failure.png",
           "label": "Промежуточная проверка границы кадра"
+        }
+      ]
+    },
+    {
+      "id": "BUG-004",
+      "type": "product-css-specificity",
+      "severity": "low",
+      "status": "fixed-and-verified",
+      "environment": "Published 9236d54 immutable bundle and live 2468428; direct top-level 1280x900; identical synthetic profile; no recorder iframe or CSS injection",
+      "reproduce": "Открыть настройки -> Редактировать и проверить технический input[type=file] блока фото.",
+      "expected": "Техническое поле скрыто; доступная кнопка открывает выбор файла.",
+      "actual": "Ant Form selector .ant-form input[type=file] переопределяет .profile-photo-editor__file {display:none}. Нативное поле видно и занимает 253px уже в прежнем 9236d54.",
+      "impact": "Лишний технический контрол и потеря ширины. Новое сжатие текста до нуля в 2468428 отдельно классифицировано как регрессия BUG-003.",
+      "handling": "Отдельная прежняя находка, не одна из первоначальных трёх. Конфликт Ant Form с CSS скрытого input подтверждён в 9236d54 и 2468428 без recorder. Исправлен в c0e10ea более специфичным scoped selector и native hidden. В production поле display:none, пояснение 319px. Открытие и отмена выбора файла проверены без загрузки фото.",
+      "evidence": "photo-direct-comparison.json and direct screenshots outside recorder",
+      "evidence_links": [
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/photo-direct-comparison.json",
+          "label": "Условия и DOM-геометрия"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/photo-direct-9236d54.png",
+          "label": "Прежний опубликованный bundle без recorder"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/photo-direct-2468428.png",
+          "label": "Текущий production без recorder"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/server-verification.json",
+          "label": "Установленный source и сохранённые файлы"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/gate-summary.json",
+          "label": "Полный обязательный gate"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/photo-direct-c0e10ea.png",
+          "label": "Исправленный production без recorder"
+        }
+      ],
+      "resolution": {
+        "verifiedRelease": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "initialFixCommit": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "followupCommit": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+        "verifiedAt": "2026-10-30T11:11:57.658Z",
+        "protectedApi": "synthetic only",
+        "physicalDevice": false
+      }
+    },
+    {
+      "id": "REC-008",
+      "type": "recording-initial-framing",
+      "severity": "low",
+      "status": "resolved",
+      "environment": "First refreshed 2468428 recordings, run f99b",
+      "reproduce": "Проверить кадр MP4 на 0.5s после начальной навигации.",
+      "expected": "Первый озвученный экран готов и читаем.",
+      "actual": "Первое действие переходило с начального /student на целевую страницу; на кадре виден общий loader. Декодирование прошло, визуальная приёмка не пройдена.",
+      "impact": "Три попытки сохранены и исключены eligible=false.",
+      "handling": "Для трёх сценариев явно заданы start_path и prepare_first_step: начальная реальная навигация выполняется и проверяется в raw pre-roll, затем MP4 и первая озвучка начинаются на готовом экране. Тайминги actionStart/start сохранены. Остальные действия записываются целиком; CSS приложения не подменяется. Новые SG04/SG12/SG13 прошли визуальный просмотр начала и native playback; первая озвучка начинается на 0.15s готового MP4, тайминги проверены. Прежняя попытка f99b сохранена как failed visual / eligible=false.",
+      "evidence": "runs/2026-10-30T10-04-24-878Z-record-f99b/qa-2026-10-30T10-09-16-915Z/",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T10-04-24-878Z-record-f99b/qa-2026-10-30T10-09-16-915Z/SG12-desktop-begin.png",
+          "label": "Исключённое начало с loader"
+        },
+        {
+          "href": "runs/2026-10-30T10-04-24-878Z-record-f99b/results.json",
+          "label": "Исключённые версии и причины"
+        },
+        {
+          "href": "runs/2026-10-30T11-04-04-539Z-record-5906/qa-2026-10-30T11-09-16-243Z/verification.json",
+          "label": "QA новых MP4"
+        },
+        {
+          "href": "../student-video-guides-ui-fixes-20261030/audio-and-start-check.json",
+          "label": "Звук и синхронизация начала"
         }
       ]
     }

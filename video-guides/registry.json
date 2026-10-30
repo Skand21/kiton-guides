@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "title": "КИТОН: видеогайды ученика",
-  "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
-  "source_index_sha256": "e6f8ab6b4fbcd19443c1988c4e9e1ce5ae01f77f518b1911e8814ff5cc1b2c25",
+  "source_commit": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+  "source_index_sha256": "cd164d51df6e1aa2531817379928a1869a0bab3b5a988507fa741f950071ba5c",
   "guides_base_commit": "f7001bcc21b0cd42a028912aae9691b60df75799",
   "site": "https://kiton.pw",
   "demo_time": "2026-10-30T09:00:00+03:00",
@@ -195,7 +195,7 @@
         ],
         [
           "material-complete",
-          "Если предпросмотр перекрывает отметку, сначала уведите курсор в сторону. Затем отметьте материал выполненным; решение ДЗ сдаётся отдельно."
+          "Отметьте материал выполненным обычным нажатием. Затем выполните практику и отправьте решение в ДЗ."
         ]
       ],
       "expected_final": [
@@ -205,7 +205,9 @@
       ],
       "outputs": [
         "SG04-desktop.mp4"
-      ]
+      ],
+      "start_path": "/student/materials?section=todo",
+      "prepare_first_step": true
     },
     {
       "id": "SG05",
@@ -521,7 +523,7 @@
         ],
         [
           "settings-confirm",
-          "Если сводка профиля слишком сильно переносится, откройте «Редактировать». Здесь можно проверить, что класс 11 уже сохранился."
+          "В сводке профиля теперь виден 11 класс. Здесь же можно прочитать школу, город, email и часовой пояс."
         ]
       ],
       "expected_final": [
@@ -530,7 +532,9 @@
       ],
       "outputs": [
         "SG12-desktop.mp4"
-      ]
+      ],
+      "start_path": "/student/settings",
+      "prepare_first_step": true
     },
     {
       "id": "SG13",
@@ -569,7 +573,9 @@
       ],
       "outputs": [
         "SG13-desktop.mp4"
-      ]
+      ],
+      "start_path": "/student/settings",
+      "prepare_first_step": true
     },
     {
       "id": "SG14",
@@ -614,5 +620,156 @@
     "learning_block_id": 393,
     "sample_equation": "2x + 3 = 7",
     "privacy": "Нет настоящего ученика, пароля, OTP или действующего доступа. Все защищённые API перехвачены."
-  }
+  },
+  "previous_release": "246842866d2b7de9c6560a5b5b40b3ea1e10f422",
+  "refresh_required": [
+    "SG04-desktop",
+    "SG12-desktop",
+    "SG13-desktop"
+  ],
+  "ui_fix_commit": "c381bca527c641d430969b84690ece669a4b1277",
+  "retained_recordings": [
+    {
+      "key": "SG01-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "f3a6e92d628958f546c50c4b99f8de1084b01e4b07025c27aa55f93ec64d28a4",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Public login and registration choice unchanged; no authentication captured.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.870Z"
+    },
+    {
+      "key": "SG01-mobile",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "0cd419a1c462c0abcaef4c0506790b7d5644848a59914f5174f505b1cc7ac898",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Public login and registration choice unchanged; no authentication captured.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG02-mobile",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "84e87a8dd5a064fa8e40b5ce28d38785181aa725f965298a98a98b2d2ca0cee8",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Student menu and dashboard unchanged.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG03-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "53847dec7a16a41f3a350a478e5fc526609cbd6c17c602323f5fc11510285432",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Student assignment/navigation/error paths unchanged; new textbook folder is tutor-only and not requested by student.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG05-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "a34a9d3bb6a5e1bc872e6c9f7d59242de5b6f7a09c7745f2d0bf7643ff12a3ba",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Submission, own work, feedback and group paths unchanged; affected PDF hover panel is not open in these clips. Attachment frames reviewed.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG05-mobile",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "9f228a4ec8cde2bfee82bea7ebab906fb2d307d6ec764fb3336a5451ea63dd89",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Submission, own work, feedback and group paths unchanged; affected PDF hover panel is not open in these clips. Attachment frames reviewed.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG06-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "8b8facc0786e7a02758ec55bcefe74e3b5a7a215f82a71063144e4d8fba62e36",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Submission, own work, feedback and group paths unchanged; affected PDF hover panel is not open in these clips. Attachment frames reviewed.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG07-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "835ae1904292e2e0011541772c34b0ce056e25a11de2b7512d988452b9deb085",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Submission, own work, feedback and group paths unchanged; affected PDF hover panel is not open in these clips. Attachment frames reviewed.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG08-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "f4d315debadde3fbcdec89f02997697c254ed815aa2e21f5abe73ea448d6a4d0",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Schedule/calendar and own meeting sample unchanged.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG08-mobile",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "414b9c3a2d5a53fad79732122cbb47a2b10e1c389a862dbc7fbefcd5e87adc39",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Schedule/calendar and own meeting sample unchanged.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG09-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "2e48f3dfaa9957b739e1a828ed63901499d7cf4740a90b8e00153ff7a0d4ef20",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Progress, exam and points views unchanged.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG10-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "32124858457e238b537ecb63fc09e3b24ede1c0cadb8cc5710e24bfcb35d4cb4",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Balance/history read-only view unchanged.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG11-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "e248ecc8aa7590b7f50e1c6038aae4dad218f65e34f3efeb8fc4f758b94d2845",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Submission, own work, feedback and group paths unchanged; affected PDF hover panel is not open in these clips. Attachment frames reviewed.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    },
+    {
+      "key": "SG14-desktop",
+      "source_commit": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+      "sha256": "95db13631ff68c84902633c9aa3bf7c8cc4e5b47acd4eed35c556d83cb23f79d",
+      "reviewed_against": "c0e10eabccb6189287f07ed8acf33b24a34aad43",
+      "status": "applicable",
+      "reason": "Student assignment/navigation/error paths unchanged; new textbook folder is tutor-only and not requested by student.",
+      "evidence": "runs/2026-10-30T11-00-44-555Z-preflight-41dd/results.json",
+      "reviewed_at": "2026-10-30T11:04:03.871Z"
+    }
+  ],
+  "original_release": "9236d54b2d0250491b1f7221d5556b7f32d710ec",
+  "ui_followup_commit": "c0e10eabccb6189287f07ed8acf33b24a34aad43"
 }

@@ -77,11 +77,10 @@ async function action(key, c) {
       await c.expect.poll(() => f().locator('video').evaluate(el => el.currentTime)).toBeGreaterThan(0.3); break;
     case 'video-close': await f().press('body', 'Escape'); await c.expect(f().locator('video')).toHaveCount(0); break;
     case 'material-complete':
-      // A real hover preview can obscure the adjacent completion control.
-      // Move through a neutral edge and let it close; never force the click.
-      await c.page.mouse.move(c.page.viewportSize().width-20,35,{steps:1});
-      await c.page.waitForTimeout(700);
-      await c.expect(f().locator('.ant-popover:visible')).toHaveCount(0);
+      // Show the ordinary direct path from the PDF hover to its completion
+      // action after BUG-002. Never route via a neutral edge or force a click.
+      await f().getByRole('button', { name: 'Открыть Теория. Линейные уравнения', exact: true }).hover();
+      await c.expect(f().getByRole('dialog', { name: 'Предпросмотр Теория. Линейные уравнения', exact: true })).toBeVisible();
       await click(f().getByRole('button', { name: /Теория\. Линейные уравнения:.*Отметить выполненным/ }));
       await c.expect(f().getByRole('button', { name: /Теория\. Линейные уравнения: выполнено.*Снять отметку/ })).toBeVisible(); break;
     case 'submit-open': await nav('/student/materials?section=todo'); await click(role('button', 'Сдать решение'));
@@ -166,12 +165,20 @@ async function action(key, c) {
       await f().getByLabel('Класс', { exact: true }).press('Enter');
       await c.expect(f().locator('.ant-form-item').filter({has:f().getByLabel('Класс',{exact:true})}).getByTitle('11',{exact:true})).toBeVisible();
       await c.expect(f().getByLabel('Имя', { exact: true })).toHaveValue('Демо'); break;
-    case 'settings-timezone': await show(text('Москва, Санкт-Петербург (UTC+3)'));
+    case 'settings-timezone': await show(f().getByRole('combobox', { name: 'Часовой пояс', exact: true }));
+      await click(f().locator('label').filter({ hasText: /^Часовой пояс$/ }));
+      await c.expect(f().getByRole('combobox', { name: 'Часовой пояс', exact: true })).toBeFocused();
+      await f().getByRole('combobox', { name: 'Часовой пояс', exact: true }).press('ArrowDown');
+      await c.expect(f().getByRole('combobox', { name: 'Часовой пояс', exact: true })).toHaveAttribute('aria-expanded', 'true');
+      await c.expect(f().locator('.ant-select-dropdown:visible').getByText('Москва, Санкт-Петербург (UTC+3)', { exact: true })).toBeVisible();
       c.evidence('profile-control-labels.json',await f().getByRole('combobox').evaluateAll(nodes=>nodes.map(el=>({id:el.id,ariaLabel:el.getAttribute('aria-label'),labelledBy:el.getAttribute('aria-labelledby'),associatedLabels:el.labels?.length||0})))); break;
-    case 'settings-save': await click(role('button', 'Сохранить')); await c.expect(f().getByRole('dialog')).toHaveCount(0);
-      c.expect(c.fixture.state.profile.grade).toBe(11); await check('11'); break;
-    case 'settings-confirm': await click(role('button','Редактировать'));
-      await show(f().locator('.ant-form-item').filter({has:f().getByLabel('Класс',{exact:true})}).getByTitle('11',{exact:true}));
+    case 'settings-save': await f().getByRole('combobox', { name: 'Часовой пояс', exact: true }).press('Escape');
+      await click(role('button', 'Сохранить')); await c.expect(f().getByRole('dialog')).toHaveCount(0);
+      c.expect(c.fixture.state.profile.grade).toBe(11); c.expect(c.fixture.state.profile.timezone_offset).toBe(3); await check('11'); break;
+    case 'settings-confirm': await show(f().locator('.student-profile-summary'));
+      await c.expect(f().locator('.student-profile-summary')).toContainText('11 класс');
+      await c.expect(f().locator('.student-profile-summary')).toContainText('demo.student@example.invalid');
+      await c.expect(f().locator('.student-profile-summary')).toContainText('Москва, Санкт-Петербург (UTC+3)');
       c.expect(c.fixture.state.profile.grade).toBe(11); break;
     case 'notifications-open': await nav('/student/settings'); await show(text('Уведомления')); break;
     case 'notifications-toggle': await click(role('switch', 'Отключить: Задали ДЗ')); await c.expect(role('switch', 'Включить: Задали ДЗ')).toBeVisible(); break;

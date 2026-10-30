@@ -32,7 +32,7 @@ const exec = (command,args) => execFileSync(command,args,{encoding:'utf8',window
       const length=Number(metadata.format.duration);
       for (const [name,time] of [['begin',0.5],['middle',length/2],['end',Math.max(1,length-0.7)]])
         exec('ffmpeg',['-hide_banner','-loglevel','error','-n','-ss',String(time),'-i',result.file,'-frames:v','1',path.join(qa,result.key+'-'+name+'.png')]);
-      for(const [actionId,name] of [['schedule-popup','popup'],['video-preview','video'],['theory-preview','theory'],['groups-schedule','group'],['recovery-open','error']]) {
+      for(const [actionId,name] of [['schedule-popup','popup'],['video-preview','video'],['theory-preview','theory'],['groups-schedule','group'],['recovery-open','error'],['material-complete','completion'],['settings-timezone','timezone'],['settings-confirm','profile'],['notifications-open','settings']]) {
         const step=result.steps.find(step=>step.id===actionId);
         if(step)exec('ffmpeg',['-hide_banner','-loglevel','error','-n','-ss',String((step.start+step.end)/2-result.trimStart),'-i',result.file,'-frames:v','1',path.join(qa,result.key+'-'+name+'.png')]);
       }

@@ -119,7 +119,7 @@ async function recordOne(browser, selection, speech) {
   await context.addInitScript(() => localStorage.setItem('kiton_theme', 'light'));
   await context.route('**/*', async route => {
     const request = route.request(); const url = new URL(request.url());
-    if (url.pathname === '/__student-guide-stage') return route.fulfill({ contentType: 'text/html', body: stageHtml({ device, title: scenario.steps[0][1], publicLogin: scenario.initial === 'public' }) });
+    if (url.pathname === '/__student-guide-stage') return route.fulfill({ contentType: 'text/html', body: stageHtml({ device, title: scenario.steps[0][1], publicLogin: scenario.initial === 'public', initialPath: scenario.start_path }) });
     if (url.pathname === '/__guide-meeting' || url.pathname === '/__guide-board') return route.fulfill({ contentType: 'text/html', body:
       `<html lang="ru"><meta charset="utf-8"><style>body{margin:0;font:22px/1.5 Arial;color:#172034;background:white;overflow-wrap:anywhere}main{padding:40px 24px}h1{font-size:${device.width<600?28:36}px;line-height:1.2}#caption{position:fixed;bottom:0;left:0;right:0;min-height:${device.caption_height}px;padding:18px;border-top:2px solid #194dc9;background:white;font-size:${device.width<600?18:22}px}.label{background:#172034;color:white;font-size:13px;padding:6px}</style><div class="label">Собственный демонстрационный образец</div><main><h1>Демонстрационный созвон</h1><p>Это собственный учебный образец, реальный звонок не начат.</p><p>Настоящую ссылку и сервис выбирает преподаватель.</p></main><div id="caption"></div></html>` });
     if (url.pathname === '/__guide-media/lesson.mp4') {
@@ -179,20 +179,31 @@ async function recordOne(browser, selection, speech) {
     await page.frame({ name:'kiton-guide-app' }).waitForLoadState('domcontentloaded');
     const initialFrame = page.frame({ name:'kiton-guide-app' });
     await c.expect(scenario.initial === 'public' ? initialFrame.getByRole('button',{name:'Войти',exact:true}) : initialFrame.locator('.kiton-app-shell')).toBeVisible();
+    if (scenario.start_path === '/student/settings') await c.expect(initialFrame.locator('.student-profile-summary')).toBeVisible();
+    if (scenario.start_path === '/student/materials?section=todo') await c.expect(initialFrame.getByRole('button', { name: 'Сдать решение', exact: true })).toBeVisible();
     await page.waitForTimeout(preflight ? 50 : 700);
     for (const [stepId, caption] of scenario.steps) {
       console.log('  ' + key + ' / ' + stepId);
       for (const visiblePage of context.pages()) await visiblePage.locator('#caption').evaluate((el,text) => { el.textContent=text; }, caption).catch(() => {});
       const captionFits = await page.locator('#caption').evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1);
       if (!captionFits) throw new Error('Recording caption does not fit; adjust caption/device layout before publishing a clip');
-      const start = c.elapsed();
+      const actionStart = c.elapsed();
+      let start = actionStart;
       const voice=speech[scenario.id+'-'+stepId];
       if(!voice||voice.text!==caption)throw new Error('Narration text does not match this scenario caption');
       await action(stepId,c);
       if (localIssues.length) throw new Error('Blocked or unknown request: ' + localIssues.map(x=>x.method+' '+x.path).join(', '));
+      const preparedInitial = !preflight && steps.length === 0 && scenario.prepare_first_step === true;
+      if (preparedInitial) {
+        // The initial navigation is checked in the raw pre-roll. Begin the
+        // delivered MP4 and its first voice segment on the fully ready page.
+        // Keep every subsequent interaction and its original timing intact.
+        await page.waitForTimeout(350);
+        start = c.elapsed();
+      }
       const minTime = preflight ? 0.15 : voice.seconds;
       await page.waitForTimeout(Math.max(100,(minTime-(c.elapsed()-start))*1000));
-      steps.push({ id:stepId, caption, start, end:c.elapsed(), audio:preflight?null:voice.audio, ttsText:voice.text, expected:'Action assertions passed' });
+      steps.push({ id:stepId, caption, start, actionStart, preparedInitial, end:c.elapsed(), audio:preflight?null:voice.audio, ttsText:voice.text, expected:'Action assertions passed' });
       if (preflight) await page.screenshot({ path:path.join(dir,stepId+'.png'), animations:'disabled' });
     }
     result.status = preflight ? 'preflight-passed' : 'recorded';

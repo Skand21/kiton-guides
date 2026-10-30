@@ -1,4 +1,4 @@
-function stageHtml({ device, title, publicLogin }) {
+function stageHtml({ device, title, publicLogin, initialPath }) {
   const mobile = device.width < 600;
   const status = publicLogin ? 'Публичная страница входа · kiton.pw' : 'Демонстрационный кабинет · данные учебные';
   return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -6,7 +6,7 @@ function stageHtml({ device, title, publicLogin }) {
 #label{height:28px;padding:5px 12px;background:#172034;color:white;font-size:${mobile ? 11 : 14}px;line-height:18px;white-space:nowrap}
 iframe{border:0;display:block;width:100%;height:calc(100% - ${device.caption_height + 28}px)}
 #caption{height:${device.caption_height}px;border-top:2px solid #194dc9;padding:${mobile ? '12px 14px' : '16px 28px'};background:#fff;color:#172034;font-size:${mobile ? 18 : 22}px;line-height:1.4;display:flex;align-items:center}
-</style><div id="label">${status}</div><iframe name="kiton-guide-app" title="КИТОН" src="${publicLogin ? '/login' : '/student'}"></iframe><div id="caption">${title}</div></html>`;
+</style><div id="label">${status}</div><iframe name="kiton-guide-app" title="КИТОН" src="${publicLogin ? '/login' : initialPath || '/student'}"></iframe><div id="caption">${title}</div></html>`;
 }
 function pointerScript() {
   if (window.top === window) return;

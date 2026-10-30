@@ -6,7 +6,7 @@ const {chromium,expect}=createRequire(path.join(source,'package.json'))('@playwr
 (async()=>{
  const browser=await chromium.launch({headless:true});const results=[];
  try{
-  for(const name of ['report.html','mp4-index.html','issues.html']){
+  for(const name of (args.includes('--files') ? arg('--files').split(',') : ['report.html','mp4-index.html','issues.html'])){
    const file=path.join(out,name);const html=fs.readFileSync(file,'utf8');
    expect(/<script\b|<link\b|https?:\/\/[^"']+\.(css|js|woff)/.test(html)).toBe(false);
    const local=[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]).filter(v=>!v.startsWith('#')&&!/^https?:/.test(v));

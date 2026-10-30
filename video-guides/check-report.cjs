@@ -17,6 +17,7 @@ const {chromium,expect}=createRequire(path.join(source,'package.json'))('@playwr
     await page.goto(pathToFileURL(file).href);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.screenshot({path:path.join(out,`${name.replace('.html','')}-${width}.png`),fullPage:true});
+    await page.screenshot({path:path.join(out,`${name.replace('.html','')}-${width}-viewport.png`)});
     await page.locator('details').evaluateAll(items=>items.forEach(item=>{item.open=true;}));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     results.push({file:name,width,links:local.length,missing,defaultAndExpandedOverflow:false});await page.close();

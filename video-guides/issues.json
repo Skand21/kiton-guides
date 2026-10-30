@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "id": "DOC-001",
+      "type": "documentation-drift",
+      "severity": "medium",
+      "environment": "guides origin/main f7001bc; published frontend 9236d54",
+      "reproduce": "Сравнить docs/Student/gaziks.md и /student/progress, /student/rewards.",
+      "expected": "Веб-гайд описывает действующие возможности.",
+      "actual": "Старый текст обещает обмен баллов на скидки. Веб-интерфейс явно запрещает обмен; /student/rewards перенаправляет на успеваемость.",
+      "impact": "Ученик может ожидать отсутствующую функцию.",
+      "handling": "Видео показывает текущую успеваемость и пояснение сайта; обмен не записывается. Старый Telegram-текст не редактируется без отдельного предметного прохода.",
+      "evidence": "web-app/src/pages/student/RewardsPage.tsx; src/pages/student/ProgressPage.tsx",
+      "status": "logged",
+      "evidence_links": [
+        {
+          "href": "../../.codex-worktrees/student-learning-tabs-large-text-20261029/src/pages/student/RewardsPage.tsx",
+          "label": "Текущий веб-маршрут наград"
+        }
+      ]
+    },
+    {
+      "id": "DOC-002",
+      "type": "documentation-drift",
+      "severity": "low",
+      "environment": "guides origin/main f7001bc; published frontend 9236d54",
+      "reproduce": "Сравнить docs/Student/materials.md и меню ученика.",
+      "expected": "Совпадают названия разделов и путь к материалам.",
+      "actual": "Документация говорит «Материалы занятий», текущий вход называется «Задания», затем «Материалы».",
+      "impact": "Старый текст затрудняет поиск файлов.",
+      "handling": "Сценарий использует названия текущего интерфейса.",
+      "evidence": "web-app/src/layouts/StudentLayout.tsx; src/components/StudentLearningNavigation.tsx",
+      "status": "logged",
+      "evidence_links": [
+        {
+          "href": "../../.codex-worktrees/student-learning-tabs-large-text-20261029/src/layouts/StudentLayout.tsx",
+          "label": "Названия текущего меню"
+        }
+      ]
+    },
+    {
+      "id": "BUG-001",
+      "type": "product-accessibility",
+      "severity": "low",
+      "environment": "Published frontend 9236d54; isolated demo profile; Chromium",
+      "reproduce": "Открыть Настройки -> Редактировать; сопоставить label «Часовой пояс» и соответствующий combobox.",
+      "expected": "Поле имеет программно связанное доступное имя.",
+      "actual": "У combobox часового пояса нет aria-label/aria-labelledby и associatedLabels=0. TimezoneSelect не передаёт id Form.Item внутрь Select.",
+      "impact": "Экранному диктору сложно назвать поле. Визуальное изменение профиля остаётся доступным.",
+      "handling": "Задокументировано. Видео использует видимую подпись; продукт не исправлялся и не публиковался.",
+      "evidence": "runs/2026-10-30T07-47-44-544Z-preflight-55e8/SG12-desktop/profile-control-labels.json; web-app/src/components/TimezoneSelect.tsx",
+      "status": "open-not-fixed",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-47-44-544Z-preflight-55e8/SG12-desktop/profile-control-labels.json",
+          "label": "Доступные имена контролов"
+        }
+      ]
+    },
+    {
+      "id": "BUG-002",
+      "type": "product-hover-interaction",
+      "severity": "low",
+      "environment": "Published frontend 9236d54; own PDF fixture; desktop Chromium with visible smooth cursor",
+      "reproduce": "Открыть папку материалов, прочитать PDF/видео, провести курсор через строку PDF к отметке выполнения.",
+      "expected": "Отметка выполнения остаётся доступной для обычного щелчка.",
+      "actual": "Hover-предпросмотр PDF перекрыл отметку; canvas/кнопка popover перехватывали pointer events, щелчок не завершился.",
+      "impact": "Ученик может не суметь нажать отметку, пока не уведёт курсор и не закроет всплывающий предпросмотр.",
+      "handling": "Ошибка записана, неудачная попытка не выдана. Ролик успешно перезаписан с явным обходом через нейтральную область; force-click и ремонт продукта не использовались.",
+      "evidence": "runs/2026-10-30T07-48-27-396Z-record-1570/SG04-desktop/failure.png; same run issues.jsonl",
+      "status": "open-not-fixed",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-48-27-396Z-record-1570/SG04-desktop/failure.png",
+          "label": "Перекрытие отметки PDF-предпросмотром"
+        }
+      ]
+    },
+    {
+      "id": "REC-001",
+      "type": "recording-harness",
+      "severity": "low",
+      "environment": "Initial preflight 30.10.2026",
+      "reproduce": "Начать до присоединения именованного iframe.",
+      "expected": "Harness ждёт готовую рамку и интерфейс.",
+      "actual": "Первый preflight получил null вместо Frame; позднее QA первой записи обнаружил пустое начало из-за pre-roll времени.",
+      "impact": "Непригодное начало видео или остановка записи, не сбой сайта.",
+      "handling": "Добавлены явное ожидание iframe/интерфейса, тёплый старт и правильная привязка времени. Первый проверенный MP4 находится в record-cac2. Исходные попытки сохранены.",
+      "evidence": "runs/2026-10-30T07-18-43-152Z-preflight-07f3/issues.jsonl; runs/2026-10-30T07-24-19-707Z-record-3521/qa-2026-10-30T07-25-44-736Z/SG01-desktop-begin.png",
+      "status": "resolved",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-24-19-707Z-record-3521/qa-2026-10-30T07-25-44-736Z/SG01-desktop-begin.png",
+          "label": "Исходная пустая пауза"
+        }
+      ]
+    },
+    {
+      "id": "REC-002",
+      "type": "recording-fixture-contract",
+      "severity": "low",
+      "environment": "Protected demo bootstrap and settings",
+      "reproduce": "Запустить production bundle со строгим списком локальных API-ответов.",
+      "expected": "Все известные обращения к демо-API обслуживаются локально.",
+      "actual": "Не хватало ответов /auth/refresh, /health, /activity/ping и /auth/google-connection. Защита остановила сценарии; запросы не ушли в production.",
+      "impact": "Остановка только демонстрационного окружения.",
+      "handling": "Добавлены явные ответы. Refresh содержит инертный placeholder без действующего доступа. Неизвестный API по-прежнему останавливает запись.",
+      "evidence": "runs/2026-10-30T07-30-58-480Z-preflight-1748/issues.jsonl; runs/2026-10-30T07-33-16-965Z-preflight-3771/issues.jsonl",
+      "status": "resolved",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-33-16-965Z-preflight-3771/issues.jsonl",
+          "label": "Строгая остановка неизвестного API"
+        }
+      ]
+    },
+    {
+      "id": "REC-003",
+      "type": "recording-selectors",
+      "severity": "low",
+      "environment": "Chromium, Ant Design, Russian locale",
+      "reproduce": "Использовать имя без доступного префикса иконки, английскую кнопку Close, hidden radio input или fill для readonly Select.",
+      "expected": "Запись выполняет пользовательское действие на видимом контроле.",
+      "actual": "Селекторы/действия не соответствовали доступным именам и типу элементов.",
+      "impact": "Остановки предварительного прохода, без изменений сайта.",
+      "handling": "Используются русское имя закрытия, семантическое имя с учётом иконок, связанный label radio и клавиатурный выбор класса. Успех каждого действия проверяется.",
+      "evidence": "runs/2026-10-30T07-35-16-057Z-preflight-1471/issues.jsonl; runs/2026-10-30T07-43-36-153Z-preflight-a7d4/issues.jsonl",
+      "status": "resolved",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-35-16-057Z-preflight-1471/issues.jsonl",
+          "label": "Журнал исходных селекторов"
+        }
+      ]
+    },
+    {
+      "id": "REC-004",
+      "type": "recording-privacy-boundary",
+      "severity": "info",
+      "environment": "Public login widgets",
+      "reproduce": "Загрузить публичную страницу входа в новом изолированном браузере.",
+      "expected": "Не передавать данные демонстрации сторонней телеметрии.",
+      "actual": "Сторонние виджеты пытаются отправить пассивные CSP/log POST.",
+      "impact": "Это не регистрация и не ученическая бизнес-операция.",
+      "handling": "Сторонние POST и CSP-report получают локальный 204, тела запросов не сохраняются и наружу не отправляются. Настоящие GET публичной страницы сохраняются; OAuth не подтверждается.",
+      "evidence": "public SG01 traffic in scenario JSON; initial preflight safety-stop logs",
+      "evidence_links": []
+    },
+    {
+      "id": "INFRA-001",
+      "type": "execution-infrastructure",
+      "severity": "low",
+      "environment": "Codex model service, 30.10.2026",
+      "reproduce": "Внешняя ошибка Selected model is at capacity при продолжении задачи.",
+      "expected": "Продолжить выполнение без потери рабочих файлов.",
+      "actual": "Был прерван запуск разговора; координатор запросил продолжение.",
+      "impact": "Пауза производства, без изменения приложения.",
+      "handling": "Продолжено с существующих сценариев, журналов и процессов. Повторное создание проекта не выполнялось.",
+      "evidence": "Coordinator continuation message in this task",
+      "status": "recovered",
+      "evidence_links": []
+    },
+    {
+      "id": "REC-005",
+      "type": "recording-narration",
+      "severity": "low",
+      "environment": "First complete recording pass, SG02-mobile",
+      "reproduce": "Два сценария используют action home с разными текстами; проверить narration-input и подпись SG02.",
+      "expected": "Каждый сценарий озвучивает свой дословный текст.",
+      "actual": "Общий ключ home выбрал текст SG03 для первого шага SG02. Другие уникальные шаги и первый выданный SG01 не затронуты.",
+      "impact": "Один ролик исключён из готового набора до перезаписи.",
+      "handling": "Ключ озвучки изменён на scenario ID + action ID; текст сверяется перед записью и в QA. SG02 успешно перезаписан. Старая версия сохранена с eligible=false.",
+      "evidence": "runs/2026-10-30T07-48-27-396Z-record-1570/narration-input.json; SG02-mobile.json",
+      "status": "resolved",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-48-27-396Z-record-1570/SG02-mobile.json",
+          "label": "Исключённая версия и причина"
+        }
+      ]
+    },
+    {
+      "id": "BUG-003",
+      "type": "product-layout",
+      "severity": "medium",
+      "status": "open-not-fixed",
+      "environment": "Published frontend 9236d54; desktop 1280 CSS px; demo profile",
+      "reproduce": "Открыть настройки с заполненными школой, городом и email; посмотреть сводку в двухколоночной раскладке после сохранения.",
+      "expected": "Значения читаются обычными строками.",
+      "actual": "В сводке значения email, города и даты переносятся в очень узкие вертикальные столбцы.",
+      "impact": "Сложно прочитать сохранённые данные.",
+      "handling": "Продукт не менялся. Гайд показывает повторное открытие «Редактировать», где сохранённый класс 11 читается полностью.",
+      "evidence": "SG12 desktop end frame and current SettingsPage descriptions layout",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-48-27-396Z-record-1570/qa-2026-10-30T08-08-28-303Z/SG12-desktop-end.png",
+          "label": "Исходная сводка профиля"
+        }
+      ]
+    },
+    {
+      "id": "REC-006",
+      "type": "recording-sample-layout",
+      "severity": "low",
+      "status": "resolved",
+      "environment": "Own meeting sample, mobile 390 px",
+      "reproduce": "Открыть собственный образец созвона из мобильного расписания.",
+      "expected": "Заголовок образца читается полностью.",
+      "actual": "Первый собственный шаблон обрезал длинное слово заголовка.",
+      "impact": "Непригодный кадр демонстрационного образца, не ошибка KITON.",
+      "handling": "Исправлены только CSS собственного образца и перенос слов. SG08-mobile перезаписан.",
+      "evidence": "Original SG08 mobile popup frame",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T07-48-27-396Z-record-1570/qa-2026-10-30T08-08-28-303Z/SG08-mobile-popup.png",
+          "label": "Исходное обрезание собственного образца"
+        }
+      ]
+    },
+    {
+      "id": "REC-007",
+      "type": "recording-framing",
+      "severity": "low",
+      "status": "resolved",
+      "environment": "Own recording automation after Collapse animation",
+      "reproduce": "Раскрыть разбивку успеваемости и сразу прокрутить к строке.",
+      "expected": "Нужная строка видна с достаточным запасом в кадре.",
+      "actual": "Первый проход оставлял строку у края; слишком строгое ratio=1 также реагировало на дробный CSS-пиксель.",
+      "impact": "Неясное завершение ролика.",
+      "handling": "Добавлены ожидание анимации, реальная прокрутка колёсиком и разумный допуск пересечения. SG09 перезаписан.",
+      "evidence": "Original and intermediate SG09 frame",
+      "evidence_links": [
+        {
+          "href": "runs/2026-10-30T08-16-17-777Z-record-7953/SG09-desktop/failure.png",
+          "label": "Промежуточная проверка границы кадра"
+        }
+      ]
+    }
+  ]
+}
